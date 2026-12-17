@@ -2,7 +2,7 @@
 // Description: Validates a converted function argument against the actual PHP parameter type before the target function is called.
 declare(strict_types=1); // Enable strict type checking for this source file.
 
-function fun_8a0f9153_validate_value_php_type_i1790960242_v2($var_8a0f9153_value_uns, $var_8a0f9153_php_type_str) // Determine whether a converted value satisfies an actual PHP parameter type declaration.
+function fun_8a0f9153_validate_value_php_type($var_8a0f9153_value_uns, $var_8a0f9153_php_type_str) // Determine whether a converted value satisfies an actual PHP parameter type declaration.
 { // Start the actual-PHP-type validation function.
     if (is_string($var_8a0f9153_php_type_str) === FALSE) { // Validate the PHP type description before string operations are used.
         return FALSE; // Reject malformed contract data instead of relying on a PHP signature TypeError.

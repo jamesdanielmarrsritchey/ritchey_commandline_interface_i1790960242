@@ -2,7 +2,7 @@
 // Description: Converts a PHP return value into deterministic plain-text suitable for command-line output.
 declare(strict_types=1); // Enable strict type checking for this source file.
 
-function fun_67dd6e31_render_value_i1790960242_v2($var_67dd6e31_value_uns) // Render a target function's return value as plain-text.
+function fun_67dd6e31_render_value($var_67dd6e31_value_uns) // Render a target function's return value as plain-text.
 { // Start the return-value rendering function.
     if ($var_67dd6e31_value_uns === NULL) { // Check whether the target function returned no value.
         return ''; // Return no text for a NULL function result.

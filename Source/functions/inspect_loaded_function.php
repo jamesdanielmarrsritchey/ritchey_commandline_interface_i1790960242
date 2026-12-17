@@ -1,8 +1,8 @@
 <?php
-// Description: Uses PHP Reflection inside a functional wrapper to verify that a loaded function is compatible with its ordered PARAMETERS metadata.
+// Description: Uses PHP Reflection inside a functional wrapper to verify that a loaded function is compatible with its named PARAMETERS metadata.
 declare(strict_types=1); // Enable strict type checking for this source file.
 
-function fun_56cc5c20_inspect_loaded_function_i1790960242_v2($var_56cc5c20_function_name_str, $var_56cc5c20_declared_parameters_arr) // Validate the loaded function signature and return actual PHP type/default information aligned to public declaration names.
+function fun_56cc5c20_inspect_loaded_function($var_56cc5c20_function_name_str, $var_56cc5c20_declared_parameters_arr) // Validate the loaded function signature and return actual PHP type/default information aligned to public declaration names.
 { // Start the loaded-function inspection function.
     if (is_string($var_56cc5c20_function_name_str) === FALSE || is_array($var_56cc5c20_declared_parameters_arr) === FALSE) { // Validate the wrapper inputs before using Reflection.
         return array('success' => FALSE, 'errors' => array('The function name must be a string and the declared parameters must be an array.'), 'actual_types' => array(), 'defaults' => array()); // Return a normal contract failure instead of relying on a PHP signature TypeError.
@@ -15,14 +15,20 @@ function fun_56cc5c20_inspect_loaded_function_i1790960242_v2($var_56cc5c20_funct
     } // End the loaded-function existence check.
     $var_56cc5c20_reflection_obj = new ReflectionFunction($var_56cc5c20_function_name_str); // Create PHP reflection metadata for the selected global function.
     $var_56cc5c20_reflection_parameters_arr = $var_56cc5c20_reflection_obj->getParameters(); // Read the actual function parameter definitions in declaration order.
-    $var_56cc5c20_declared_parameter_values_arr = array_values($var_56cc5c20_declared_parameters_arr); // Convert associative public parameter metadata to an ordered numeric list.
-    if (count($var_56cc5c20_reflection_parameters_arr) !== count($var_56cc5c20_declared_parameter_values_arr)) { // Check whether metadata and PHP function signature contain the same number of parameters.
-        $var_56cc5c20_errors_arr[] = 'The PARAMETERS declaration contains ' . count($var_56cc5c20_declared_parameter_values_arr) . ' parameter(s), but the PHP function signature contains ' . count($var_56cc5c20_reflection_parameters_arr) . ' parameter(s).'; // Record the parameter-count contract mismatch.
-    } // End the parameter-count contract check.
-    $var_56cc5c20_pair_count_num = min(count($var_56cc5c20_reflection_parameters_arr), count($var_56cc5c20_declared_parameter_values_arr)); // Determine how many ordered parameter pairs can safely be validated.
-    for ($var_56cc5c20_index_num = 0; $var_56cc5c20_index_num < $var_56cc5c20_pair_count_num; $var_56cc5c20_index_num++) { // Iterate over aligned declared and actual parameters by position.
-        $var_56cc5c20_parameter_obj = $var_56cc5c20_reflection_parameters_arr[$var_56cc5c20_index_num]; // Read the actual PHP parameter at the current position.
-        $var_56cc5c20_declared_parameter_arr = $var_56cc5c20_declared_parameter_values_arr[$var_56cc5c20_index_num]; // Read the public declaration parameter at the same position.
+    $var_56cc5c20_by_php_name_arr = array(); // Index declarations by the full PHP parameter name.
+    foreach ($var_56cc5c20_declared_parameters_arr as $var_56cc5c20_declared_parameter_arr) { // Examine all public option declarations.
+        $var_56cc5c20_by_php_name_arr[$var_56cc5c20_declared_parameter_arr['parameter_name']] = $var_56cc5c20_declared_parameter_arr; // Associate the actual name with its metadata.
+    } // End the declaration indexing loop.
+    if (count($var_56cc5c20_reflection_parameters_arr) !== count($var_56cc5c20_declared_parameters_arr)) { // Require metadata for every actual PHP parameter.
+        $var_56cc5c20_errors_arr[] = 'The PARAMETERS declaration and PHP function signature have different parameter counts.'; // Record the count mismatch.
+    } // End the count check.
+    foreach ($var_56cc5c20_reflection_parameters_arr as $var_56cc5c20_parameter_obj) { // Inspect the parameters in actual PHP signature order.
+        $var_56cc5c20_php_name_str = $var_56cc5c20_parameter_obj->getName(); // Read the exact PHP parameter name without its dollar sign.
+        if (array_key_exists($var_56cc5c20_php_name_str, $var_56cc5c20_by_php_name_arr) === FALSE) { // Check whether the actual parameter has a matching declaration.
+            $var_56cc5c20_errors_arr[] = 'Missing or incorrect declaration for PHP parameter: ' . $var_56cc5c20_php_name_str; // Report the name mismatch.
+            continue; // Skip inspection of the unmatched parameter.
+        } // End the exact-name check.
+        $var_56cc5c20_declared_parameter_arr = $var_56cc5c20_by_php_name_arr[$var_56cc5c20_php_name_str]; // Retrieve the matching public option metadata.
         $var_56cc5c20_public_name_str = $var_56cc5c20_declared_parameter_arr['name']; // Read the public command-line parameter name from the declaration metadata.
         if ($var_56cc5c20_parameter_obj->isPassedByReference() === TRUE) { // Check whether the parameter requires pass-by-reference semantics.
             $var_56cc5c20_errors_arr[] = 'Parameter --' . $var_56cc5c20_public_name_str . ' maps to a PHP parameter passed by reference, which is not supported by this Commandline Interface release.'; // Record the unsupported pass-by-reference parameter.
@@ -32,7 +38,7 @@ function fun_56cc5c20_inspect_loaded_function_i1790960242_v2($var_56cc5c20_funct
         } // End the variadic-parameter check.
         $var_56cc5c20_declared_status_str = $var_56cc5c20_declared_parameter_arr['status']; // Read the declared required/optional state.
         if ($var_56cc5c20_declared_status_str === 'optional' && $var_56cc5c20_parameter_obj->isOptional() === FALSE) { // Check whether metadata says optional while PHP requires the argument.
-            $var_56cc5c20_errors_arr[] = 'Parameter --' . $var_56cc5c20_public_name_str . ' is declared optional but the PHP parameter at the same position is not optional/defaulted.'; // Record the optional-state contract mismatch.
+            $var_56cc5c20_errors_arr[] = 'Parameter --' . $var_56cc5c20_public_name_str . ' is declared optional but the PHP parameter with that name is not optional/defaulted.'; // Record the optional-state contract mismatch.
         } // End the optional-state contract check.
         if ($var_56cc5c20_parameter_obj->isDefaultValueAvailable() === TRUE) { // Check whether the PHP parameter provides a default value that can be used when an earlier optional CLI parameter is omitted.
             $var_56cc5c20_defaults_arr[$var_56cc5c20_public_name_str] = array('available' => TRUE, 'value' => $var_56cc5c20_parameter_obj->getDefaultValue()); // Store the actual PHP default value for positional invocation filling.
@@ -69,10 +75,10 @@ function fun_56cc5c20_inspect_loaded_function_i1790960242_v2($var_56cc5c20_funct
                     } // End the compatible union-member check.
                 } // End the actual PHP union-type loop.
                 if ($var_56cc5c20_compatible_boo === FALSE) { // Check whether no actual PHP type member matched the PARAMETERS declaration.
-                    $var_56cc5c20_errors_arr[] = 'Parameter --' . $var_56cc5c20_public_name_str . ' is declared as ' . $var_56cc5c20_declared_type_str . ' but the PHP parameter at the same position has type ' . $var_56cc5c20_type_str . '.'; // Record the metadata-to-signature type mismatch.
+                    $var_56cc5c20_errors_arr[] = 'Parameter --' . $var_56cc5c20_public_name_str . ' is declared as ' . $var_56cc5c20_declared_type_str . ' but the PHP parameter with that name has type ' . $var_56cc5c20_type_str . '.'; // Record the metadata-to-signature type mismatch.
                 } // End the declaration/signature type compatibility check.
             } // End the supported actual PHP type branch.
         } // End the explicit actual PHP type check.
-    } // End the aligned parameter-pair loop.
+    } // End the actual parameter loop.
     return array('success' => count($var_56cc5c20_errors_arr) === 0, 'errors' => $var_56cc5c20_errors_arr, 'actual_types' => $var_56cc5c20_actual_types_arr, 'defaults' => $var_56cc5c20_defaults_arr); // Return the complete contract-inspection result.
 } // End the loaded-function inspection function.

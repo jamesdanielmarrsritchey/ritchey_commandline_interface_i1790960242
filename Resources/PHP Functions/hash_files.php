@@ -4,10 +4,10 @@ declare(strict_types=1); // Enable strict type checking for this source file.
 
 /*
 PARAMETERS:
-- source_files, required, string
-- algorithms, optional, string
+- source_files, var_4d7e9c21_source_files_uns, required, string
+- algorithms, var_4d7e9c21_algorithms_uns, optional, string
 */
-function fun_4d7e9c21_hash_files_i1790960242_v2($var_4d7e9c21_source_files_uns, $var_4d7e9c21_algorithms_uns = 'sha256,sha512,sha3-256,sha3-512') // Hash the requested files and return checksums grouped under algorithm keys.
+function fun_4d7e9c21_hash_files($var_4d7e9c21_source_files_uns, $var_4d7e9c21_algorithms_uns = 'sha256,sha512,sha3-256,sha3-512') // Hash the requested files and return checksums grouped under algorithm keys.
 { // Start the file hashing function.
     if (is_string($var_4d7e9c21_source_files_uns) === FALSE) { // Check whether the public source_files value is a string before string parsing is attempted.
         throw new InvalidArgumentException('source_files must be a string containing one file path or a comma-separated list of file paths.'); // Stop when an incompatible value reaches the function.

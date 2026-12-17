@@ -3,6 +3,6 @@
 Some useful bits of information about the project.
 
 LIST:
-- Compatible function files declare parameters using Ritchey PHP Function Parameter Declaration Format.
+- Compatible function files declare parameters using Ritchey PHP Function Parameter Declaration Format v2.
 - The first compatible function in the selected PHP file is the one run.
 - PHP 8.0 or newer is required.

@@ -1,3 +1,2 @@
 # Bugs
 
-No known bugs are documented for version 0.5.

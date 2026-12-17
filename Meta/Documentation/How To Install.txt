@@ -30,8 +30,10 @@ The project can be stored anywhere the user has permission to read and execute i
 
 For this release, examples are:
 
-- /apps/unmanaged/ritchey_commandline_interface_i1790960242_v1
-- /home/<username>/apps/unmanaged/ritchey_commandline_interface_i1790960242_v1
+- /apps/unmanaged/ritchey_commandline_interface_i1790960242_v1.3
+- /home/<username>/apps/unmanaged/ritchey_commandline_interface_i1790960242_v1.3
+
+These installation paths are recommendations of this project, not common practice in the Linux community.
 
 The first location is useful for an installation intended to be available to all users. The second if a specific user needs access and control.
 
@@ -41,19 +43,19 @@ Create the preferred parent folder if necessary, then copy or extract the comple
 
 (
 mkdir -p "/home/<username>/apps/unmanaged"
-cp -R "/path/to/ritchey_commandline_interface_i1790960242_v1" "/home/<username>/apps/unmanaged/ritchey_commandline_interface_i1790960242_v1"
+cp -R "/path/to/ritchey_commandline_interface_i1790960242_v1.3" "/home/<username>/apps/unmanaged/ritchey_commandline_interface_i1790960242_v1.3"
 )
 
 (Replace <username> and the source path with the correct values for the system.)
 
-To test the installation, change to the project folder and run the included file hashing function against README.md.
+To test the installation, change to the project folder, and run the included file hashing function against README.md.
 
 (
-cd "/home/<username>/apps/unmanaged/ritchey_commandline_interface_i1790960242_v1"
+cd "/home/<username>/apps/unmanaged/ritchey_commandline_interface_i1790960242_v1.3"
 php Source/application/cli.php --source_files "README.md" --algorithms "sha256"
 )
 
-A successful installation outputs a rendered array containing a sha256 key and the checksum calculated for README.md.
+A successful installation outputs a rendered array containing a sha256 key, and the checksum calculated for README.md.
 
 The interactive interface can be tested with the same configured function.
 

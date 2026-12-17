@@ -2,7 +2,7 @@
 // Description: Scans PHP source code for global named functions that have Ritchey PARAMETERS declarations immediately preceding them.
 declare(strict_types=1); // Enable strict type checking for this source file.
 
-function fun_c049db77_scan_function_file_i1790960242_v2($var_c049db77_source_str) // Discover compatible global functions and parse their declared parameter metadata.
+function fun_c049db77_scan_function_file($var_c049db77_source_str) // Discover compatible global functions and parse their declared parameter metadata.
 { // Start the PHP function-file scanning function.
     if (is_string($var_c049db77_source_str) === FALSE) { // Validate source input before passing it to the tokenizer.
         return array(); // Return no compatible functions for malformed source input.
@@ -43,7 +43,7 @@ function fun_c049db77_scan_function_file_i1790960242_v2($var_c049db77_source_str
             continue; // Continue scanning the remaining tokenizer entries.
         } // End the class-like declaration check.
         if (($var_c049db77_token_id_num === T_COMMENT || $var_c049db77_token_id_num === T_DOC_COMMENT) && count($var_c049db77_class_depths_arr) === 0) { // Check for a global comment token outside class-like declarations.
-            if (str_contains($var_c049db77_token_text_str, 'PARAMETERS:') === TRUE) { // Check whether the comment contains the formal PARAMETERS label.
+            if (str_starts_with($var_c049db77_token_text_str, '/*') === TRUE && str_contains($var_c049db77_token_text_str, 'PARAMETERS:') === TRUE) { // Check whether the comment contains the formal PARAMETERS label.
                 $var_c049db77_pending_comment_uns = $var_c049db77_token_text_str; // Store the declaration comment for the next global named function.
             } // End the PARAMETERS-comment detection check.
             continue; // Continue scanning the remaining tokenizer entries.
@@ -61,7 +61,7 @@ function fun_c049db77_scan_function_file_i1790960242_v2($var_c049db77_source_str
                 } // End the named-function token check.
             } // End the function-name scanning loop.
             if ($var_c049db77_function_name_uns !== NULL && is_string($var_c049db77_pending_comment_uns) === TRUE) { // Check whether a named global function has a pending PARAMETERS declaration.
-                $var_c049db77_parsed_arr = fun_b83e90af_parse_parameter_declaration_i1790960242_v2($var_c049db77_pending_comment_uns); // Parse and validate the function's declaration comment.
+                $var_c049db77_parsed_arr = fun_b83e90af_parse_parameter_declaration($var_c049db77_pending_comment_uns); // Parse and validate the function's declaration comment.
                 $var_c049db77_definitions_arr[] = array('name' => $var_c049db77_function_name_uns, 'parameters' => $var_c049db77_parsed_arr['parameters'], 'errors' => $var_c049db77_parsed_arr['errors']); // Store the discovered compatible function definition.
             } // End the compatible named-function check.
             $var_c049db77_pending_comment_uns = NULL; // Clear the pending declaration so it cannot be associated with another function.
